@@ -6,6 +6,8 @@ It has many limitations, including but not limited to:
 - Incorrect rendering of CSS
 - No support for deprecated APIs
 - Only HTML5 (no xhtml, xml+xslt, …)
+
+Inspired by: https://browser.engineering/
 """
 
 import asyncio

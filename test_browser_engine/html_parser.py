@@ -201,8 +201,6 @@ class Document:
     def feed(self, data: str) -> None:
         self._buffered_data += data
         while self._buffered_data:
-            print("State:", self._tokenizer_state)
-            print("Buffered data:", repr(self._buffered_data[:100]))
             match self._tokenizer_state:
                 case TokenizerState.INITIAL:
                     # Doctypes
