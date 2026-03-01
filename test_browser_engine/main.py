@@ -12,11 +12,8 @@ Inspired by: https://browser.engineering/
 
 import asyncio
 from dataclasses import dataclass, field
-from enum import Enum, auto
 import html
-from io import BytesIO
 import re
-import time
 import traceback
 from types import TracebackType
 from typing import AsyncContextManager, Callable, Self
@@ -24,139 +21,7 @@ from typing import AsyncContextManager, Callable, Self
 from aiohttp import ClientSession
 from yarl import URL
 
-VOID_TAGS = frozenset(
-    {
-        "area",
-        "base",
-        "br",
-        "col",
-        "embed",
-        "hr",
-        "img",
-        "input",
-        "link",
-        "meta",
-        "param",
-        "source",
-        "track",
-        "wbr",
-    }
-)
-
-
-@dataclass
-class Selector:
-    """A CSS selector."""
-
-
-@dataclass
-class Value:
-    """A CSS value."""
-
-
-@dataclass
-class Rule:
-    """A CSS rule."""
-
-    selector: Selector
-    properties: dict[str, Value] = field(default_factory=dict)
-
-    nested_rules: list[Rule | AtRule] = field(default_factory=list)
-
-
-@dataclass
-class AtRule:
-    """A CSS at-rule."""
-
-
-@dataclass
-class StyleSheet:
-    """A CSS style sheet."""
-
-    rules: list[Rule | AtRule] = field(default_factory=list)
-
-
-@dataclass
-class DOM:
-    """The Document Object Model."""
-
-    # See: https://html.spec.whatwg.org/#writing
-
-    class GlobalState(Enum):
-        BEFORE_DOCTYPE = auto()
-        INSIDE_DOC = auto()
-
-    class ParserState(Enum):
-        INITIAL = auto()
-        OPENING_TAG = auto()
-        ATTRIBUTE_NAME = auto()
-        ATTRIBUTE_VALUE = auto()
-        UNQUOTED_ATTRIBUTE_VALUE = auto()
-        CLOSING_TAG = auto()
-        TEXT_NODE = auto()
-
-    encoding: str = "utf-8"
-    remaining_data: BytesIO = field(default_factory=BytesIO)
-    root: "Element | TextNode | None" = None
-    node_being_generated: "Element | TextNode | None" = None
-
-    def feed(self, new_data: bytes, *, at_eof: bool) -> None:
-        """Feed some data to generate the DOM tree."""
-        self.remaining_data.write(new_data)
-        data = self.remaining_data.getvalue()
-        self.remaining_data.truncate(0)
-
-        state = self.ParserState.INITIAL
-        while data:
-            print("Data to parse:", data[:20], "state", state)
-            match state:
-                case self.ParserState.INITIAL:
-                    if data[0:2] == b"</":
-                        data = data[2:]
-                        state = self.ParserState.CLOSING_TAG
-                    elif data[0:1] == b"<":
-                        data = data[1:]
-                        state = self.ParserState.OPENING_TAG
-                    else:
-                        state = self.ParserState.TEXT_NODE
-
-                case self.ParserState.OPENING_TAG:
-
-                    raise NotImplementedError()
-
-                case self.ParserState.ATTRIBUTE_NAME:
-                    raise NotImplementedError()
-
-                case self.ParserState.ATTRIBUTE_VALUE:
-                    raise NotImplementedError()
-
-                case self.ParserState.UNQUOTED_ATTRIBUTE_VALUE:
-                    raise NotImplementedError()
-
-                case self.ParserState.CLOSING_TAG:
-                    raise NotImplementedError()
-
-                case self.ParserState.TEXT_NODE:
-                    index = data.find(b"<")
-                    if index == -1:
-                        node = TextNode(..., html.unescape(data.decode(self.encoding)))
-                        print("Text node", node.text)
-                        data = b""
-                        state = self.ParserState.INITIAL
-                    else:
-                        node = TextNode(
-                            ..., html.unescape(data[0:index].decode(self.encoding))
-                        )
-                        data = data[index:]
-                    print("Text node", repr(node.text))
-                    state = self.ParserState.INITIAL
-
-            time.sleep(0.1)
-
-        if at_eof:
-            print("Done.")
-        else:
-            self.remaining_data.write(data)
+from .html_parser import Document
 
 
 @dataclass
@@ -203,7 +68,7 @@ class BrowserWindow:
     history: list[URL] = field(default_factory=list)
     history_index: int = 0
     navigation_task: asyncio.Task[None] | None = None
-    dom: DOM = field(default_factory=DOM)
+    dom: Document = field(default_factory=Document)
 
     def navigate_done(self, task: asyncio.Task[None]) -> None:
         exc = task.exception()
@@ -217,15 +82,16 @@ class BrowserWindow:
             content_type = ContentType.parse(response.headers["Content-Type"])
             if content_type.media_type != "text/html":
                 print("Non html page", repr(content_type.media_type))
-                self.dom = DOM()
+                self.dom = Document()
                 self.dom.feed(
-                    f"<html><head><title>Unsupported content</title></head><body><p>Unsupported content-type: {html.escape(content_type.media_type)!r}</p></body></html>".encode(),
-                    at_eof=True,
+                    f"<html><head><title>Unsupported content</title></head><body><p>Unsupported content-type: {html.escape(content_type.media_type)!r}</p></body></html>",
                 )
             else:
-                self.dom = DOM(encoding=content_type.encoding or "utf-8")
+                self.dom = Document()
                 async for chunk in response.content.iter_any():
-                    self.dom.feed(chunk, at_eof=response.content.at_eof())
+                    # NOTE: Not great, a single glyph might get split between chunks…
+                    decoded = chunk.decode(content_type.encoding or "utf-8")
+                    self.dom.feed(decoded)
 
     def cancel_navigation(self) -> None:
         if self.navigation_task is not None:
