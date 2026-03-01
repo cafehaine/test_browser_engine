@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html class="client-nojs vector-feature-language-in-header-enabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 vector-feature-night-mode-enabled skin-theme-clientpref-os vector-sticky-header-enabled vector-toc-available" lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<title>Python - ArchWiki</title>
+<script>(function(){var className="client-js vector-feature-language-in-header-enabled vector-feature-language-in-main-page-header-disabled vector-feature-page-tools-pinned-disabled vector-feature-toc-pinned-clientpref-1 vector-feature-main-menu-pinned-disabled vector-feature-limited-width-clientpref-1 vector-feature-limited-width-content-enabled vector-feature-custom-font-size-clientpref-0 vector-feature-appearance-pinned-clientpref-1 vector-feature-night-mode-enabled skin-theme-clientpref-os vector-sticky-header-enabled vector-toc-available";var cookie=document.cookie.match(/(?:^|; )archwikimwclientpreferences=([^;]+)/);if(cookie){cookie[1].split('%2C').forEach(function(pref){className=className.replace(new RegExp('(^| )'+pref.replace(/-clientpref-\w+$|[^\w-]+/g,'')+'-clientpref-\\w+( |$)'),'$1'+pref+'$2');});}document.documentElement.className=className;}());RLCONF={"wgBreakFrames":false,"wgSeparatorTransformTable":["",""],"wgDigitTransformTable":["",""],"wgDefaultDateFormat":"dmy","wgMonthNames":["","January","February","March","April","May","June","July","August","September","October","November","December"],"wgRequestId":"8ec688ca5bbe8a24c2548cf9","wgCanonicalNamespace":"","wgCanonicalSpecialPageName":false,"wgNamespaceNumber":0,"wgPageName":"Python","wgTitle":"Python","wgCurRevisionId":864382,"wgRevisionId":864382,"wgArticleId":5717,"wgIsArticle":true,"wgIsRedirect":false,"wgAction":"view","wgUserName":null,"wgUserGroups":["*"],"wgCategories":["Programming languages"],"wgPageViewLanguage":"en","wgPageContentLanguage":"en","wgPageContentModel":"wikitext","wgRelevantPageName":"Python","wgRelevantArticleId":5717,"wgIsProbablyEditable":false,"wgRelevantPageIsProbablyEditable":false,"wgRestrictionEdit":[],"wgRestrictionMove":[],"wgVisualEditor":{"pageLanguageCode":"en","pageLanguageDir":"ltr","pageVariantFallbacks":"en"},"wgCheckUserClientHintsHeadersJsApi":["brands","architecture","bitness","fullVersionList","mobile","model","platform","platformVersion"],"wgEditSubmitButtonLabelPublish":false};
+RLSTATE={"site.styles":"ready","user.styles":"ready","user":"ready","user.options":"loading","skins.vector.search.codex.styles":"ready","skins.vector.styles":"ready","skins.vector.icons":"ready","zzz.ext.archLinux.styles":"ready","ext.visualEditor.desktopArticleTarget.noscript":"ready"};RLPAGEMODULES=["site","mediawiki.page.ready","mediawiki.toc","skins.vector.js","ext.checkUser.clientHints","ext.visualEditor.desktopArticleTarget.init","ext.visualEditor.targetLoader"];</script>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.loader.impl(function(){return["user.options@12s5i",function($,jQuery,require,module){mw.user.tokens.set({"patrolToken":"+\\","watchToken":"+\\","csrfToken":"+\\"});
+}];});});</script>
+<link rel="stylesheet" href="/load.php?lang=en&amp;modules=ext.visualEditor.desktopArticleTarget.noscript%7Cskins.vector.icons%2Cstyles%7Cskins.vector.search.codex.styles%7Czzz.ext.archLinux.styles&amp;only=styles&amp;skin=vector-2022">
+<script async="" src="/load.php?lang=en&amp;modules=startup&amp;only=scripts&amp;raw=1&amp;skin=vector-2022"></script>
+<meta name="ResourceLoaderDynamicStyles" content="">
+<link rel="stylesheet" href="/load.php?lang=en&amp;modules=site.styles&amp;only=styles&amp;skin=vector-2022">
+<meta name="generator" content="MediaWiki 1.45.1">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<meta name="robots" content="max-image-preview:standard">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=0.25, maximum-scale=5.0">
+<link rel="search" type="application/opensearchdescription+xml" href="/rest.php/v1/search" title="ArchWiki (en)">
+<link rel="EditURI" type="application/rsd+xml" href="https://wiki.archlinux.org/api.php?action=rsd">
+<link rel="license" href="https://www.gnu.org/copyleft/fdl.html">
+<link rel="alternate" type="application/atom+xml" title="ArchWiki Atom feed" href="/index.php?title=Special:RecentChanges&amp;feed=atom">
+</head>
+<body class="skin--responsive skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-Python rootpage-Python skin-vector-2022 action-view"><div id="archnavbar" class="noprint mw-no-invert">
+    <div id="archnavbarlogo">
+        <p><a id="logo" href="https://archlinux.org/"></a></p>
+    </div>
+    <div id="archnavbarmenu">
+        <ul id="archnavbarlist">
+                        <li id="anb-home"><a href="https://archlinux.org/">Home</a></li>            <li id="anb-packages"><a href="https://archlinux.org/packages/">Packages</a></li>            <li id="anb-forums"><a href="https://bbs.archlinux.org/">Forums</a></li>            <li id="anb-wiki" class="anb-selected"><a href="https://wiki.archlinux.org/">Wiki</a></li>            <li id="anb-gitlab"><a href="https://gitlab.archlinux.org/archlinux">GitLab</a></li>            <li id="anb-security"><a href="https://security.archlinux.org/">Security</a></li>            <li id="anb-aur"><a href="https://aur.archlinux.org/">AUR</a></li>            <li id="anb-download"><a href="https://archlinux.org/download/">Download</a></li>        </ul>
+    </div>
+</div>
+<a class="mw-jump-link" href="#bodyContent">Jump to content</a>
+<div class="vector-header-container">
+	<header class="vector-header mw-header no-font-mode-scale">
+		<div class="vector-header-start">
+			<nav class="vector-main-menu-landmark" aria-label="Site">
+				
+<div id="vector-main-menu-dropdown" class="vector-dropdown vector-main-menu-dropdown vector-button-flush-left vector-button-flush-right"  title="Main menu" >
+	<input type="checkbox" id="vector-main-menu-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-main-menu-dropdown" class="vector-dropdown-checkbox "  aria-label="Main menu"  >
+	<label id="vector-main-menu-dropdown-label" for="vector-main-menu-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-menu mw-ui-icon-wikimedia-menu"></span>
+
+<span class="vector-dropdown-label-text">Main menu</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+				<div id="vector-main-menu-unpinned-container" class="vector-unpinned-container">
+		
+<div id="vector-main-menu" class="vector-main-menu vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-main-menu-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="main-menu-pinned"
+	data-pinnable-element-id="vector-main-menu"
+	data-pinned-container-id="vector-main-menu-pinned-container"
+	data-unpinned-container-id="vector-main-menu-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Main menu</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-main-menu.pin">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-main-menu.unpin">hide</button>
+</div>
+
+	
+<div id="p-navigation" class="vector-menu mw-portlet mw-portlet-navigation"  >
+	<div class="vector-menu-heading">
+		Navigation
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-mainpage-description" class="mw-list-item"><a href="/title/Main_page" title="Visit the main page [z]" accesskey="z"><span>Main page</span></a></li><li id="n-Table-of-contents" class="mw-list-item"><a href="/title/Table_of_contents"><span>Table of contents</span></a></li><li id="n-portal" class="mw-list-item"><a href="/title/Getting_involved" title="Various ways Archers can contribute to the community"><span>Getting involved</span></a></li><li id="n-currentevents" class="mw-list-item"><a href="/title/ArchWiki:News" title="The latest lowdown on the wiki"><span>Wiki news</span></a></li><li id="n-randompage" class="mw-list-item"><a href="/title/Special:Random" title="Load a random page [x]" accesskey="x"><span>Random page</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-Interaction" class="vector-menu mw-portlet mw-portlet-Interaction"  >
+	<div class="vector-menu-heading">
+		Interaction
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="n-help" class="mw-list-item"><a href="/title/Category:Help" title="Wiki navigation, reading, and editing help"><span>Help</span></a></li><li id="n-Contributing" class="mw-list-item"><a href="/title/ArchWiki:Contributing"><span>Contributing</span></a></li><li id="n-recentchanges" class="mw-list-item"><a href="/title/Special:RecentChanges" title="A list of recent changes in the wiki [r]" accesskey="r"><span>Recent changes</span></a></li><li id="n-Recent-talks" class="mw-list-item"><a rel="nofollow" href="https://wiki.archlinux.org/index.php?title=Special:RecentChanges&amp;namespace=all-discussions"><span>Recent talks</span></a></li><li id="n-newpages" class="mw-list-item"><a href="/title/Special:NewPages"><span>New pages</span></a></li><li id="n-Statistics" class="mw-list-item"><a href="/title/ArchWiki:Statistics"><span>Statistics</span></a></li><li id="n-Requests" class="mw-list-item"><a href="/title/ArchWiki_talk:Requests"><span>Requests</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+</div>
+
+				</div>
+
+	</div>
+</div>
+
+		</nav>
+			
+<a href="/title/Main_page" class="mw-logo">
+	<span class="mw-logo-container skin-invert">
+		<strong class="mw-logo-wordmark">ArchWiki</strong>
+	</span>
+</a>
+
+		</div>
+		<div class="vector-header-end">
+			
+<div id="p-search" role="search" class="vector-search-box-vue  vector-search-box-collapses vector-search-box-show-thumbnail vector-search-box-auto-expand-width vector-search-box">
+	<a href="/title/Special:Search" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only search-toggle" title="Search ArchWiki [f]" accesskey="f"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search"></span>
+
+<span>Search</span>
+	</a>
+	<div class="vector-typeahead-search-container">
+		<div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail cdx-typeahead-search--auto-expand-width">
+			<form action="/index.php" id="searchform" class="cdx-search-input cdx-search-input--has-end-button">
+				<div id="simpleSearch" class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+					<div class="cdx-text-input cdx-text-input--has-start-icon">
+						<input
+							class="cdx-text-input__input mw-searchInput" autocomplete="off"
+							 type="search" name="search" placeholder="Search ArchWiki" aria-label="Search ArchWiki" autocapitalize="sentences" spellcheck="false" title="Search ArchWiki [f]" accesskey="f" id="searchInput"
+							>
+						<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+					</div>
+					<input type="hidden" name="title" value="Special:Search">
+				</div>
+				<button class="cdx-button cdx-search-input__end-button">Search</button>
+			</form>
+		</div>
+	</div>
+</div>
+
+			<nav class="vector-user-links vector-user-links-wide" aria-label="Personal tools">
+	<div class="vector-user-links-main">
+	
+<div id="p-vector-user-menu-preferences" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-userpage" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	<nav class="vector-appearance-landmark" aria-label="Appearance">
+		
+<div id="vector-appearance-dropdown" class="vector-dropdown "  title="Change the appearance of the page&#039;s font size, width, and color" >
+	<input type="checkbox" id="vector-appearance-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-appearance-dropdown" class="vector-dropdown-checkbox "  aria-label="Appearance"  >
+	<label id="vector-appearance-dropdown-label" for="vector-appearance-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-appearance mw-ui-icon-wikimedia-appearance"></span>
+
+<span class="vector-dropdown-label-text">Appearance</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+			<div id="vector-appearance-unpinned-container" class="vector-unpinned-container">
+				
+			</div>
+		
+	</div>
+</div>
+
+	</nav>
+	
+<div id="p-vector-user-menu-notifications" class="vector-menu mw-portlet emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+	
+<div id="p-vector-user-menu-overflow" class="vector-menu mw-portlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			<li id="pt-createaccount-2" class="user-links-collapsible-item mw-list-item user-links-collapsible-item"><a data-mw="interface" href="/index.php?title=Special:CreateAccount&amp;returnto=Python" title="You are encouraged to create an account and log in; however, it is not mandatory" class=""><span>Create account</span></a>
+</li>
+<li id="pt-login-2" class="user-links-collapsible-item mw-list-item user-links-collapsible-item"><a data-mw="interface" href="/index.php?title=Special:UserLogin&amp;returnto=Python" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o" class=""><span>Log in</span></a>
+</li>
+
+			
+		</ul>
+		
+	</div>
+</div>
+
+	</div>
+	
+<div id="vector-user-links-dropdown" class="vector-dropdown vector-user-menu vector-button-flush-right vector-user-menu-logged-out user-links-collapsible-item"  title="More options" >
+	<input type="checkbox" id="vector-user-links-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-user-links-dropdown" class="vector-dropdown-checkbox "  aria-label="Personal tools"  >
+	<label id="vector-user-links-dropdown-label" for="vector-user-links-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-ellipsis mw-ui-icon-wikimedia-ellipsis"></span>
+
+<span class="vector-dropdown-label-text">Personal tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+		
+<div id="p-personal" class="vector-menu mw-portlet mw-portlet-personal user-links-collapsible-item"  title="User menu" >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="pt-createaccount" class="user-links-collapsible-item mw-list-item"><a href="/index.php?title=Special:CreateAccount&amp;returnto=Python" title="You are encouraged to create an account and log in; however, it is not mandatory"><span class="vector-icon mw-ui-icon-userAdd mw-ui-icon-wikimedia-userAdd"></span> <span>Create account</span></a></li><li id="pt-login" class="user-links-collapsible-item mw-list-item"><a href="/index.php?title=Special:UserLogin&amp;returnto=Python" title="You are encouraged to log in; however, it is not mandatory [o]" accesskey="o"><span class="vector-icon mw-ui-icon-logIn mw-ui-icon-wikimedia-logIn"></span> <span>Log in</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+	
+	</div>
+</div>
+
+</nav>
+
+		</div>
+	</header>
+</div>
+<div class="mw-page-container">
+	<div class="mw-page-container-inner">
+		<div class="vector-sitenotice-container">
+			<div id="siteNotice"></div>
+		</div>
+		<div class="vector-column-start">
+			<div class="vector-main-menu-container">
+		<div id="mw-navigation">
+			<nav id="mw-panel" class="vector-main-menu-landmark" aria-label="Site">
+				<div id="vector-main-menu-pinned-container" class="vector-pinned-container">
+				
+				</div>
+		</nav>
+		</div>
+	</div>
+	<div class="vector-sticky-pinned-container">
+				<nav id="mw-panel-toc" aria-label="Contents" data-event-name="ui.sidebar-toc" class="mw-table-of-contents-container vector-toc-landmark">
+					<div id="vector-toc-pinned-container" class="vector-pinned-container">
+					<div id="vector-toc" class="vector-toc vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-toc-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="toc-pinned"
+	data-pinnable-element-id="vector-toc"
+	
+	
+>
+	<h2 class="vector-pinnable-header-label">Contents</h2>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-toc.pin">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-toc.unpin">hide</button>
+</div>
+
+
+	<ul class="vector-toc-contents" id="mw-panel-toc-list">
+		<li id="toc-mw-content-text"
+			class="vector-toc-list-item vector-toc-level-1">
+			<a href="#" class="vector-toc-link">
+				<div class="vector-toc-text">Beginning</div>
+			</a>
+		</li>
+		<li id="toc-Installation"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Installation">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">1</span>
+				<span>Installation</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Installation-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Installation subsection</span>
+			</button>
+		
+		<ul id="toc-Installation-sublist" class="vector-toc-list">
+			<li id="toc-Other_versions"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Other_versions">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.1</span>
+					<span>Other versions</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Other_versions-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Alternative_implementations"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Alternative_implementations">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.2</span>
+					<span>Alternative implementations</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Alternative_implementations-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Alternative_shells"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Alternative_shells">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">1.3</span>
+					<span>Alternative shells</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Alternative_shells-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-Package_management"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Package_management">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">2</span>
+				<span>Package management</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Package_management-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Package management subsection</span>
+			</button>
+		
+		<ul id="toc-Package_management-sublist" class="vector-toc-list">
+			<li id="toc-Arch_repositories"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Arch_repositories">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.1</span>
+					<span>Arch repositories</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Arch_repositories-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Third-party_packages"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Third-party_packages">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.2</span>
+					<span>Third-party packages</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Third-party_packages-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Historical_notes"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Historical_notes">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">2.3</span>
+					<span>Historical notes</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Historical_notes-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-Widget_bindings"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Widget_bindings">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">3</span>
+				<span>Widget bindings</span>
+			</div>
+		</a>
+		
+		<ul id="toc-Widget_bindings-sublist" class="vector-toc-list">
+		</ul>
+	</li>
+	<li id="toc-Tips_and_tricks"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Tips_and_tricks">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">4</span>
+				<span>Tips and tricks</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Tips_and_tricks-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Tips and tricks subsection</span>
+			</button>
+		
+		<ul id="toc-Tips_and_tricks-sublist" class="vector-toc-list">
+			<li id="toc-Virtual_environment"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Virtual_environment">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">4.1</span>
+					<span>Virtual environment</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Virtual_environment-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Tab_completion_in_Python_shell"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Tab_completion_in_Python_shell">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">4.2</span>
+					<span>Tab completion in Python shell</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Tab_completion_in_Python_shell-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-List_packages_built_for_a_specific_Python_version"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#List_packages_built_for_a_specific_Python_version">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">4.3</span>
+					<span>List packages built for a specific Python version</span>
+				</div>
+			</a>
+			
+			<ul id="toc-List_packages_built_for_a_specific_Python_version-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-Troubleshooting"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#Troubleshooting">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">5</span>
+				<span>Troubleshooting</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-Troubleshooting-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle Troubleshooting subsection</span>
+			</button>
+		
+		<ul id="toc-Troubleshooting-sublist" class="vector-toc-list">
+			<li id="toc-Module_not_found_after_Python_version_update"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Module_not_found_after_Python_version_update">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">5.1</span>
+					<span>Module not found after Python version update</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Module_not_found_after_Python_version_update-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+	<li id="toc-See_also"
+		class="vector-toc-list-item vector-toc-level-1 vector-toc-list-item-expanded">
+		<a class="vector-toc-link" href="#See_also">
+			<div class="vector-toc-text">
+				<span class="vector-toc-numb">6</span>
+				<span>See also</span>
+			</div>
+		</a>
+		
+			<button aria-controls="toc-See_also-sublist" class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-toc-toggle">
+				<span class="vector-icon mw-ui-icon-wikimedia-expand"></span>
+				<span>Toggle See also subsection</span>
+			</button>
+		
+		<ul id="toc-See_also-sublist" class="vector-toc-list">
+			<li id="toc-Official"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Official">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">6.1</span>
+					<span>Official</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Official-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+		<li id="toc-Third-Party"
+			class="vector-toc-list-item vector-toc-level-2">
+			<a class="vector-toc-link" href="#Third-Party">
+				<div class="vector-toc-text">
+					<span class="vector-toc-numb">6.2</span>
+					<span>Third-Party</span>
+				</div>
+			</a>
+			
+			<ul id="toc-Third-Party-sublist" class="vector-toc-list">
+			</ul>
+		</li>
+	</ul>
+	</li>
+</ul>
+</div>
+
+					</div>
+		</nav>
+			</div>
+		</div>
+		<div class="mw-content-container">
+			<main id="content" class="mw-body">
+				<header class="mw-body-header vector-page-titlebar no-font-mode-scale">
+					<nav aria-label="Contents" class="vector-toc-landmark">
+						
+<div id="vector-page-titlebar-toc" class="vector-dropdown vector-page-titlebar-toc vector-button-flush-left"  title="Table of Contents" >
+	<input type="checkbox" id="vector-page-titlebar-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-titlebar-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"  >
+	<label id="vector-page-titlebar-toc-label" for="vector-page-titlebar-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet"></span>
+
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+							<div id="vector-page-titlebar-toc-unpinned-container" class="vector-unpinned-container">
+			</div>
+		
+	</div>
+</div>
+
+					</nav>
+					<h1 id="firstHeading" class="firstHeading mw-first-heading"><span class="mw-page-title-main">Python</span></h1>
+							
+<div id="p-lang-btn" class="vector-dropdown mw-portlet mw-portlet-lang"  >
+	<input type="checkbox" id="p-lang-btn-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-p-lang-btn" class="vector-dropdown-checkbox mw-interlanguage-selector" aria-label="Go to an article in another language. Available in 6 languages"   >
+	<label id="p-lang-btn-label" for="p-lang-btn-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--action-progressive mw-portlet-lang-heading-6" aria-hidden="true"  ><span class="vector-icon mw-ui-icon-language-progressive mw-ui-icon-wikimedia-language-progressive"></span>
+
+<span class="vector-dropdown-label-text">6 languages</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+		<div class="vector-menu-content">
+			
+			<ul class="vector-menu-content-list">
+				
+				<li class="interlanguage-link interwiki-de mw-list-item"><a href="https://wiki.archlinux.de/title/Python" title="Python – Deutsch" lang="de" hreflang="de" data-title="Python" data-language-autonym="Deutsch" data-language-local-name="Deutsch" class="interlanguage-link-target"><span>Deutsch</span></a></li><li class="interlanguage-link interwiki-ja mw-list-item"><a href="https://wiki.archlinux.jp/index.php/Python" title="Python – 日本語" lang="ja" hreflang="ja" data-title="Python" data-language-autonym="日本語" data-language-local-name="日本語" class="interlanguage-link-target"><span>日本語</span></a></li><li class="interlanguage-link interwiki-pt mw-list-item"><a href="https://wiki.archlinux.org/title/Python_(Português)" title="Python – português" lang="pt" hreflang="pt" data-title="Python" data-language-autonym="Português" data-language-local-name="português" class="interlanguage-link-target"><span>Português</span></a></li><li class="interlanguage-link interwiki-ru mw-list-item"><a href="https://wiki.archlinux.org/title/Python_(Русский)" title="Python – русский" lang="ru" hreflang="ru" data-title="Python" data-language-autonym="Русский" data-language-local-name="русский" class="interlanguage-link-target"><span>Русский</span></a></li><li class="interlanguage-link interwiki-uk mw-list-item"><a href="https://wiki.archlinux.org/title/Python_(Українська)" title="Python – українська" lang="uk" hreflang="uk" data-title="Python" data-language-autonym="Українська" data-language-local-name="українська" class="interlanguage-link-target"><span>Українська</span></a></li><li class="interlanguage-link interwiki-zh-hans mw-list-item"><a href="https://wiki.archlinuxcn.org/wiki/Python" title="Python – 中文（简体）" lang="zh-Hans" hreflang="zh-Hans" data-title="Python" data-language-autonym="中文（简体）" data-language-local-name="中文（简体）" class="interlanguage-link-target"><span>中文（简体）</span></a></li>
+			</ul>
+			
+		</div>
+
+	</div>
+</div>
+</header>
+				<div class="vector-page-toolbar vector-feature-custom-font-size-clientpref--excluded">
+					<div class="vector-page-toolbar-container">
+						<div id="left-navigation">
+							<nav aria-label="Namespaces">
+								
+<div id="p-associated-pages" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-associated-pages"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-nstab-main" class="selected vector-tab-noicon mw-list-item"><a href="/title/Python" title="View the content page [c]" accesskey="c"><span>Page</span></a></li><li id="ca-talk" class="vector-tab-noicon mw-list-item"><a href="/title/Talk:Python" rel="discussion" title="Discussion about the content page [t]" accesskey="t"><span>Discussion</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+								
+<div id="vector-variants-dropdown" class="vector-dropdown emptyPortlet"  >
+	<input type="checkbox" id="vector-variants-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-variants-dropdown" class="vector-dropdown-checkbox " aria-label="Change language variant"   >
+	<label id="vector-variants-dropdown-label" for="vector-variants-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" aria-hidden="true"  ><span class="vector-dropdown-label-text">English</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+					
+<div id="p-variants" class="vector-menu mw-portlet mw-portlet-variants emptyPortlet"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			
+		</ul>
+		
+	</div>
+</div>
+
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+						<div id="right-navigation" class="vector-collapsible">
+							<nav aria-label="Views">
+								
+<div id="p-views" class="vector-menu vector-menu-tabs mw-portlet mw-portlet-views"  >
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-view" class="selected vector-tab-noicon mw-list-item"><a href="/title/Python"><span>Read</span></a></li><li id="ca-viewsource" class="vector-tab-noicon mw-list-item"><a href="/index.php?title=Python&amp;action=edit" title="This page is protected.&#10;You can view its source [e]" accesskey="e"><span>View source</span></a></li><li id="ca-history" class="vector-tab-noicon mw-list-item"><a href="/index.php?title=Python&amp;action=history" title="Past revisions of this page [h]" accesskey="h"><span>View history</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+							</nav>
+				
+							<nav class="vector-page-tools-landmark" aria-label="Page tools">
+								
+<div id="vector-page-tools-dropdown" class="vector-dropdown vector-page-tools-dropdown"  >
+	<input type="checkbox" id="vector-page-tools-dropdown-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-page-tools-dropdown" class="vector-dropdown-checkbox "  aria-label="Tools"  >
+	<label id="vector-page-tools-dropdown-label" for="vector-page-tools-dropdown-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet" aria-hidden="true"  ><span class="vector-dropdown-label-text">Tools</span>
+	</label>
+	<div class="vector-dropdown-content">
+
+
+									<div id="vector-page-tools-unpinned-container" class="vector-unpinned-container">
+						
+<div id="vector-page-tools" class="vector-page-tools vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-page-tools-pinnable-header vector-pinnable-header-unpinned"
+	data-feature-name="page-tools-pinned"
+	data-pinnable-element-id="vector-page-tools"
+	data-pinned-container-id="vector-page-tools-pinned-container"
+	data-unpinned-container-id="vector-page-tools-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Tools</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-page-tools.pin">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-page-tools.unpin">hide</button>
+</div>
+
+	
+<div id="p-cactions" class="vector-menu mw-portlet mw-portlet-cactions emptyPortlet vector-has-collapsible-items"  title="More options" >
+	<div class="vector-menu-heading">
+		Actions
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="ca-more-view" class="selected vector-more-collapsible-item mw-list-item"><a href="/title/Python"><span>Read</span></a></li><li id="ca-more-viewsource" class="vector-more-collapsible-item mw-list-item"><a href="/index.php?title=Python&amp;action=edit"><span>View source</span></a></li><li id="ca-more-history" class="vector-more-collapsible-item mw-list-item"><a href="/index.php?title=Python&amp;action=history"><span>View history</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+<div id="p-tb" class="vector-menu mw-portlet mw-portlet-tb"  >
+	<div class="vector-menu-heading">
+		General
+	</div>
+	<div class="vector-menu-content">
+		
+		<ul class="vector-menu-content-list">
+			
+			<li id="t-whatlinkshere" class="mw-list-item"><a href="/title/Special:WhatLinksHere/Python" title="A list of all wiki pages that link here [j]" accesskey="j"><span>What links here</span></a></li><li id="t-recentchangeslinked" class="mw-list-item"><a href="/title/Special:RecentChangesLinked/Python" rel="nofollow" title="Recent changes in pages linked from this page [k]" accesskey="k"><span>Related changes</span></a></li><li id="t-print" class="mw-list-item"><a href="javascript:print();" rel="alternate" title="Printable version of this page [p]" accesskey="p"><span>Printable version</span></a></li><li id="t-permalink" class="mw-list-item"><a href="/index.php?title=Python&amp;oldid=864382" title="Permanent link to this revision of this page"><span>Permanent link</span></a></li><li id="t-info" class="mw-list-item"><a href="/index.php?title=Python&amp;action=info" title="More information about this page"><span>Page information</span></a></li>
+		</ul>
+		
+	</div>
+</div>
+
+</div>
+
+									</div>
+				
+	</div>
+</div>
+
+							</nav>
+						</div>
+					</div>
+				</div>
+				<div class="vector-column-end no-font-mode-scale">
+					<div class="vector-sticky-pinned-container">
+						<nav class="vector-page-tools-landmark" aria-label="Page tools">
+							<div id="vector-page-tools-pinned-container" class="vector-pinned-container">
+				
+							</div>
+		</nav>
+						<nav class="vector-appearance-landmark" aria-label="Appearance">
+							<div id="vector-appearance-pinned-container" class="vector-pinned-container">
+				<div id="vector-appearance" class="vector-appearance vector-pinnable-element">
+	<div
+	class="vector-pinnable-header vector-appearance-pinnable-header vector-pinnable-header-pinned"
+	data-feature-name="appearance-pinned"
+	data-pinnable-element-id="vector-appearance"
+	data-pinned-container-id="vector-appearance-pinned-container"
+	data-unpinned-container-id="vector-appearance-unpinned-container"
+>
+	<div class="vector-pinnable-header-label">Appearance</div>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-pin-button" data-event-name="pinnable-header.vector-appearance.pin">move to sidebar</button>
+	<button class="vector-pinnable-header-toggle-button vector-pinnable-header-unpin-button" data-event-name="pinnable-header.vector-appearance.unpin">hide</button>
+</div>
+
+
+</div>
+
+							</div>
+		</nav>
+					</div>
+				</div>
+				<div id="bodyContent" class="vector-body" aria-labelledby="firstHeading" data-mw-ve-target-container>
+					<div class="vector-body-before-content">
+							<div class="mw-indicators">
+		</div>
+
+						<div id="siteSub" class="noprint">From ArchWiki</div>
+					</div>
+					<div id="contentSub"><div id="mw-content-subtitle"></div></div>
+					
+					
+					<div id="mw-content-text" class="mw-body-content"><div class="mw-content-ltr mw-parser-output" lang="en" dir="ltr"><div class="archwiki-template-meta-related-articles"><p>Related articles</p><ul>
+<li><a href="/title/Python/Virtual_environment" title="Python/Virtual environment">/Virtual environment</a></li>
+<li><a href="/title/Django" title="Django">Django</a></li>
+<li><a href="/title/List_of_applications/Utilities#Python_IDEs" title="List of applications/Utilities">List of applications/Utilities#Python IDEs</a></li>
+<li><a href="/title/Python_package_guidelines" title="Python package guidelines">Python package guidelines</a></li>
+<li><a href="/title/Mod_wsgi" class="mw-redirect" title="Mod wsgi">mod_wsgi</a></li>
+</ul></div>
+<p>From <a rel="nofollow" class="external text" href="https://docs.python.org/3/faq/general.html#what-is-python">What is Python?</a>:
+</p>
+<ul><li>it is an interpreted, interactive, object-oriented programming language;</li>
+<li>it incorporates modules, exceptions, dynamic typing, very high level dynamic data types, and classes;</li>
+<li>it supports multiple programming paradigms beyond object-oriented programming, such as procedural and functional programming;</li>
+<li>it combines remarkable power with very clear syntax;</li>
+<li>it has interfaces to many system calls and libraries, as well as to various window systems, and is extensible in C or C++;</li>
+<li>it is also usable as an extension language for applications that need a programmable interface;</li>
+<li>it is portable—it runs on many Unix variants including Linux and macOS, and on Windows.</li></ul>
+<meta property="mw:PageProp/toc" />
+<div class="mw-heading mw-heading2"><h2 id="Installation">Installation</h2></div>
+<p><a href="/title/Install" class="mw-redirect" title="Install">Install</a> the <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python">python</a></span> package. 
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Other_versions">Other versions</h3></div>
+<p>Previous and future versions of Python are available via the <a href="/title/Arch_User_Repository" title="Arch User Repository">Arch User Repository</a> (AUR). These are useful for applications or projects that require specific versions, or just for curiosity:
+</p>
+<div class="archwiki-template-box archwiki-template-box-note"><strong>Note</strong> Python versions before 3.10 have reached end of life and are unmaintained.</div>
+<div class="archwiki-template-box archwiki-template-box-tip"><strong>Tip</strong> See also <a rel="nofollow" class="external text" href="https://devguide.python.org/versions/">Status of Python versions</a>.</div>
+<ul><li>Python 3.15: <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python315/">python315</a></span><sup><small>AUR</small></sup> (pre-release)</li>
+<li>Python 3.14: <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python314-freethreaded/">python314-freethreaded</a></span><sup><small>AUR</small></sup> (<a rel="nofollow" class="external text" href="https://docs.python.org/3/howto/free-threading-python.html">free-threaded</a>—with <a rel="nofollow" class="external text" href="https://wiki.python.org/moin/GlobalInterpreterLock">Global Interpreter Lock</a>, or GIL, disabled)</li>
+<li>Python 3.13: <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python313/">python313</a></span><sup><small>AUR</small></sup></li>
+<li>Python 3.13: <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python313-freethreaded/">python313-freethreaded</a></span><sup><small>AUR</small></sup> (free-threaded)</li>
+<li>Python 3.12: <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python312/">python312</a></span><sup><small>AUR</small></sup></li>
+<li>Python 3.11: <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python311/">python311</a></span><sup><small>AUR</small></sup></li>
+<li>Python 3.10: <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python310/">python310</a></span><sup><small>AUR</small></sup></li>
+<li>Python 3.9: <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python39/">python39</a></span><sup><small>AUR</small></sup> (<a rel="nofollow" class="external text" href="https://peps.python.org/pep-0596/">unmaintained</a>)</li>
+<li>Python 3.8: <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python38/">python38</a></span><sup><small>AUR</small></sup> (<a rel="nofollow" class="external text" href="https://peps.python.org/pep-0569/">unmaintained</a>)</li>
+<li>Python 3.7: <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python37/">python37</a></span><sup><small>AUR</small></sup> (<a rel="nofollow" class="external text" href="https://peps.python.org/pep-0537/">unmaintained</a>)</li>
+<li>Python 3.6: <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python36/">python36</a></span><sup><small>AUR</small></sup> (<a rel="nofollow" class="external text" href="https://peps.python.org/pep-0494/">unmaintained</a>)</li>
+<li>Python 2.7: <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python2/">python2</a></span><sup><small>AUR</small></sup> (<a rel="nofollow" class="external text" href="https://www.python.org/doc/sunset-python-2/">unmaintained</a>)</li></ul>
+<p>Each of these packages installs a distinct binary named after the version number, e.g. <i>python3.13</i> for Python 3.13, allowing multiple versions to coexist on a system. You can also use <span class="plainlinks archwiki-template-man" title="$ man 1 pyenv"><a rel="nofollow" class="external text" href="https://man.archlinux.org/man/pyenv.1">pyenv(1)</a></span> or <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=uv">uv</a></span> to easily install and switch between multiple versions of Python.
+</p><p>Extra modules and libraries for old versions of Python may be found in the AUR by searching for <code>python&lt;<i>version without period</i>&gt;</code>, e.g. searching for <code>python310</code> for Python 3.10 modules.
+</p><p>You can also download the source for any release on the <a rel="nofollow" class="external free" href="https://www.python.org/downloads/">https://www.python.org/downloads/</a> page.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Alternative_implementations">Alternative implementations</h3></div>
+<p>The <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python">python</a></span> package installs <a rel="nofollow" class="external text" href="https://github.com/python/cpython">CPython</a>, the reference implementation of Python. However, there are also other implementations available. These implementations are usually based on older versions of Python and are not fully compatible with CPython.
+</p><p>Implementations available on Arch Linux include:
+</p>
+<ul><li><b><a href="/title/PyPy" title="PyPy">PyPy</a></b> &#8212;  A Python implementation written in Python. It has speed and memory usage advantages compared to CPython.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://www.pypy.org">https://www.pypy.org</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=pypy">pypy</a></span>, <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=pypy3">pypy3</a></span></dd></dl>
+<ul><li><b>Jython</b> &#8212; An implementation of the Python language written in Java. It can be used to embed Python scripting into Java programs or use Java libraries in Python programs.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://www.jython.org/">https://www.jython.org/</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=jython">jython</a></span></dd></dl>
+<ul><li><b>micropython</b> &#8212; Python for microcontrollers. It includes a small subset of the Python standard library and is optimized to run on microcontrollers and in constrained environments.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://micropython.org/">https://micropython.org/</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/micropython/">micropython</a></span><sup><small>AUR</small></sup></dd></dl>
+<ul><li><b>IronPython</b> &#8212; An implementation of the Python programming language which is tightly integrated with <a href="/title/.NET" title=".NET">.NET</a>. It can use .NET libraries and allows .NET programs to use Python libraries.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://ironpython.net">https://ironpython.net</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/ironpython2/">ironpython2</a></span><sup><small>AUR</small></sup>, <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/ironpython3/">ironpython3</a></span><sup><small>AUR</small></sup></dd></dl>
+<p><a href="https://en.wikipedia.org/wiki/Python_(programming_language)#Implementations" class="extiw" title="wikipedia:Python (programming language)">More implementations exist</a>. Some, such <a rel="nofollow" class="external text" href="https://github.com/facebookincubator/cinder">Cinder</a>, are used internally at large technology companies. Others are historically notable but are no longer maintained due to improvements in the most popular implementations.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Alternative_shells">Alternative shells</h3></div>
+<p>The <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python">python</a></span> package includes an interactive Python shell/REPL which can be launched with the <code>python</code> command. The following shells are also available:
+</p>
+<ul><li><b>bpython</b> &#8212; A fancy interface for the Python interpreter.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://bpython-interpreter.org/">https://bpython-interpreter.org/</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=bpython">bpython</a></span></dd></dl>
+<ul><li><b>IPython</b> &#8212; A powerful interactive Python shell.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://ipython.org/">https://ipython.org/</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=ipython">ipython</a></span></dd></dl>
+<ul><li><b><a href="/title/Jupyter" title="Jupyter">Jupyter</a></b> &#8212; A web-based computation application powered by IPython.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://jupyter.org/">https://jupyter.org/</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=jupyterlab">jupyterlab</a></span>, <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=jupyter-notebook">jupyter-notebook</a></span></dd></dl>
+<ul><li><b>ptpython</b> &#8212; An advanced Python REPL built with <a rel="nofollow" class="external text" href="https://github.com/prompt-toolkit/python-prompt-toolkit">prompt-toolkit</a>.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://github.com/prompt-toolkit/ptpython">https://github.com/prompt-toolkit/ptpython</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/ptpython/">ptpython</a></span><sup><small>AUR</small></sup></dd></dl>
+<div class="mw-heading mw-heading2"><h2 id="Package_management">Package management</h2></div>
+<p>There are several ways to install Python packages on Arch Linux.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Arch_repositories">Arch repositories</h3></div>
+<p>A large number of popular packages are available in the <a href="/title/Official_repositories" title="Official repositories">official repositories</a> and <a href="/title/AUR" class="mw-redirect" title="AUR">AUR</a>. This is <a href="/title/System_maintenance#Use_the_package_manager_to_install_software" title="System maintenance">the preferred way</a> to install system-wide packages, and the only method officially supported on Arch Linux.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Third-party_packages">Third-party packages</h3></div>
+<p>Developers working with Python may need to use packages or package versions not available in the Arch repositories. The recommended practice is to use a separate <a href="#Virtual_environment">virtual environment</a> to isolate each project, preventing conflicts with system packages in <code>/usr</code>. Various tools are available to install packages within a virtual environment:
+</p>
+<ul><li><b><span class="plainlinks archwiki-template-man" title="$ man 1 pip"><a rel="nofollow" class="external text" href="https://man.archlinux.org/man/pip.1">pip(1)</a></span></b> &#8212; The official package installer for Python.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://pip.pypa.io/">https://pip.pypa.io/</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python-pip">python-pip</a></span></dd></dl>
+<ul><li><b>pipx</b> &#8212; A specialized package installer that can only be used to install packages with CLI entrypoints (but not library packages).</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://pipx.pypa.io">https://pipx.pypa.io</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python-pipx">python-pipx</a></span></dd></dl>
+<ul><li><b>Poetry</b> &#8212; Python dependency management and packaging made easy. Poetry is a single tool to develop, build, publish, and track dependencies for Python projects.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://python-poetry.org/">https://python-poetry.org/</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python-poetry">python-poetry</a></span></dd></dl>
+<ul><li><b>Conda</b> &#8212; Conda provides package, dependency, and environment management for any language. Conda was originally created for Python, and is popular for scientific computing, data science and machine learning. Conda is the package manager of the <a rel="nofollow" class="external text" href="https://github.com/conda-forge/miniforge">miniforge</a> community distribution and the <a rel="nofollow" class="external text" href="https://repo.anaconda.com/">Anaconda</a> and <a rel="nofollow" class="external text" href="https://docs.anaconda.com/miniconda/">Miniconda</a> distributions.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://docs.conda.io">https://docs.conda.io</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/python-conda/">python-conda</a></span><sup><small>AUR</small></sup></dd></dl>
+<ul><li><b>uv</b> &#8212; An extremely fast Python package installer and resolver, written in Rust. A single tool to replace <i>pip</i>, pip-tools, <i>pipx</i>, <i>poetry</i>, <i>pyenv</i>, <i>twine</i>, <i>virtualenv</i>, and more.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=uv">uv</a></span></dd></dl>
+<p><i>pip</i>, <i>pipx</i>, <i>poetry</i> and <i>uv</i> install packages from the <a rel="nofollow" class="external text" href="https://pypi.org/">Python Package Index</a> and other indexes. Conda and Miniconda use the <a rel="nofollow" class="external text" href="https://repo.anaconda.com/">Anaconda repositories</a>.
+</p><p>As an alternative to virtual environments, <code>pip install --user</code> can be used to install packages into the <a rel="nofollow" class="external text" href="https://pip.pypa.io/en/latest/user_guide/#user-installs">user scheme</a> instead of <code>/usr</code>. This separates packages per-user rather than per-project. Virtual environments are usually the better choice.
+</p><p>See the <a rel="nofollow" class="external text" href="https://packaging.python.org/">Python Packaging User Guide</a> for the official best practices for package management.
+</p>
+<div class="archwiki-template-box archwiki-template-box-note"><strong>Note</strong> There are also tools integrating <i>pip</i> with <i>pacman</i> by automatically generating PKGBUILDs for specified PyPI packages: see <a href="/title/Creating_packages#PKGBUILD_generators" title="Creating packages">Creating packages#PKGBUILD generators</a>.</div>
+<div class="archwiki-template-box archwiki-template-box-tip"><strong>Tip</strong> <a rel="nofollow" class="external text" href="https://pipenv.pypa.io">pipenv</a> provides a single CLI for <a rel="nofollow" class="external text" href="https://github.com/pypa/pipfile">Pipfile</a>, <i>pip</i> and <a href="/title/Virtualenv" class="mw-redirect" title="Virtualenv">virtualenv</a>. It is available as <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python-pipenv">python-pipenv</a></span>.</div>
+<div class="mw-heading mw-heading3"><h3 id="Historical_notes">Historical notes</h3></div>
+<p>Historically, <i>easy_install</i> (part of <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python-setuptools">python-setuptools</a></span>) was used to install packages distributed as <a rel="nofollow" class="external text" href="https://packaging.python.org/glossary/#term-Egg">Eggs</a>. <i>easy_install</i> and Eggs have been replaced with <i>pip</i> and <a rel="nofollow" class="external text" href="https://packaging.python.org/glossary/#term-Wheel">Wheels</a>. See <a rel="nofollow" class="external text" href="https://packaging.python.org/en/latest/discussions/pip-vs-easy-install/">pip vs easy_install</a> and <a rel="nofollow" class="external text" href="https://packaging.python.org/en/latest/discussions/package-formats/">Package Formats</a> for more information.
+</p><p>Previous versions of <i>pip</i> could install third-party packages system-wide, but this caused a number of problems outlined in <a rel="nofollow" class="external text" href="https://peps.python.org/pep-0668/">PEP668</a>. The system-wide environment is now marked as an <a rel="nofollow" class="external text" href="https://packaging.python.org/en/latest/specifications/externally-managed-environments/">externally managed environment</a>, and <i>pip</i> no longer allows system-wide installation.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Widget_bindings">Widget bindings</h2></div>
+<p>The following <a href="https://en.wikipedia.org/wiki/Widget_toolkit" class="extiw" title="wikipedia:Widget toolkit">widget toolkit</a> bindings are available:
+</p>
+<ul><li><b>Tkinter</b> &#8212; The standard Python interface to the <a rel="nofollow" class="external text" href="https://www.tcl.tk/">Tk</a> GUI toolkit.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://docs.python.org/3/library/tkinter.html">https://docs.python.org/3/library/tkinter.html</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python">python</a></span></dd></dl>
+<ul><li><b>Qt for Python (PySide2)</b> &#8212; The official Python bindings for <a href="/title/Qt" title="Qt">Qt</a>5.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://www.qt.io/qt-for-python">https://www.qt.io/qt-for-python</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/pyside2/">pyside2</a></span><sup><small>AUR</small></sup>, <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://aur.archlinux.org/packages/pyside2-tools/">pyside2-tools</a></span><sup><small>AUR</small></sup></dd></dl>
+<ul><li><b>Qt for Python (PySide6)</b> &#8212; The official Python bindings for <a href="/title/Qt" title="Qt">Qt</a>6.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://www.qt.io/qt-for-python">https://www.qt.io/qt-for-python</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=pyside6">pyside6</a></span>, <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=pyside6-tools">pyside6-tools</a></span></dd></dl>
+<ul><li><b>pyQt</b> &#8212; A set of Python bindings for Qt.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://riverbankcomputing.com/software/pyqt/intro">https://riverbankcomputing.com/software/pyqt/intro</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python-pyqt5">python-pyqt5</a></span>, <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python-pyqt6">python-pyqt6</a></span></dd></dl>
+<ul><li><b>PyGObject</b> &#8212; Python bindings for GObject based libraries such as <a href="/title/GTK" title="GTK">GTK</a>, <a href="/title/GStreamer" title="GStreamer">GStreamer</a>, WebKitGTK, GLib, and GIO.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://pygobject.readthedocs.io/">https://pygobject.readthedocs.io/</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python-gobject">python-gobject</a></span></dd></dl>
+<ul><li><b>wxPython</b> &#8212; A cross-platform GUI toolkit for Python which wraps <a rel="nofollow" class="external text" href="https://www.wxwidgets.org/">wxWidgets</a>.</li></ul>
+<dl><dd><a rel="nofollow" class="external free" href="https://wxpython.org/">https://wxpython.org/</a> || <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python-wxpython">python-wxpython</a></span></dd></dl>
+<p>To use these with Python, you may also need to install the associated widget toolkit packages (e.g. <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=tk">tk</a></span> must also be installed to use Tkinter).
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Tips_and_tricks">Tips and tricks</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Virtual_environment">Virtual environment</h3></div>
+<p>Python provides tools to create isolated <i>virtual environments</i> into which packages may be installed without conflicting with other virtual environments or the system packages. Virtual environments can also run applications with different versions of Python on the same system.
+</p><p>See <a href="/title/Python/Virtual_environment" title="Python/Virtual environment">Python/Virtual environment</a> for details.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="Tab_completion_in_Python_shell">Tab completion in Python shell</h3></div>
+<p><a rel="nofollow" class="external text" href="https://docs.python.org/3/tutorial/interactive.html">Tab completion</a> is available in the interactive shell by default. Note that the readline completer will only complete names in the global namespace. You can use <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python-jedi">python-jedi</a></span> for a richer tab completion experience <a rel="nofollow" class="external autonumber" href="https://jedi.readthedocs.io/en/latest/docs/usage.html#tab-completion-in-the-python-shell">[1]</a>.
+</p>
+<div class="mw-heading mw-heading3"><h3 id="List_packages_built_for_a_specific_Python_version">List packages built for a specific Python version</h3></div>
+<p>Sometimes it is useful to know which installed packages were built for a specific version of Python. For example,
+</p>
+<pre>$ pacman -Qoq /usr/lib/python3.12
+</pre>
+<p>will list all those built for Python version 3.12. This is especially useful when the official Python version is updated and one wants to get a list of packages from the <a href="/title/AUR" class="mw-redirect" title="AUR">AUR</a> that need rebuilding because they were built for a possibly no longer installed Python version, see <a href="#Module_not_found_after_Python_version_update">#Module not found after Python version update</a>.
+</p>
+<div class="mw-heading mw-heading2"><h2 id="Troubleshooting">Troubleshooting</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Module_not_found_after_Python_version_update">Module not found after Python version update</h3></div>
+<p>A Python-based application might output <code>No module named <i>module_name</i></code> for an installed dependency named <code><i>module_name</i></code> after having upgraded the <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python">python</a></span> package to a new minor version (e.g. from version 3.10 to 3.11).
+</p><p>The above scenario happens when a dependency is not available for that Python version or not installed at all. Python packages are installed in a versioned site-packages directory (<code>/usr/lib/python<i>X.Y</i>/site-packages</code> if system-wide, or <code>~/.local/lib/python<i>X.Y</i>/site-packages/</code> if per-user, where <code><i>X.Y</i></code> is a version like "3.11"). So whenever there is a new minor version upgrade, the Python-based package built with previous Python version must be rebuilt against the new one in order to be properly used.
+</p><p>Please notice it is the user's responsibility to rebuild non-official packages, including Python-based packages installed from AUR. See <a href="/title/AUR#Updating_packages" class="mw-redirect" title="AUR">AUR#Updating packages</a> and <a href="/title/FAQ#What_if_I_run_a_full_system_upgrade_and_there_will_be_an_update_for_a_shared_library,_but_not_for_the_applications_that_depend_on_it?" class="mw-redirect" title="FAQ">FAQ#What if I run a full system upgrade and there will be an update for a shared library, but not for the applications that depend on it?</a>
+</p>
+<div class="mw-heading mw-heading2"><h2 id="See_also">See also</h2></div>
+<div class="mw-heading mw-heading3"><h3 id="Official">Official</h3></div>
+<ul><li><a rel="nofollow" class="external text" href="https://docs.python.org/">Official Python documentation</a> (Can be installed with the <span class="plainlinks archwiki-template-pkg"><a rel="nofollow" class="external text" href="https://archlinux.org/packages/?name=python-docs">python-docs</a></span> package for offline access.)</li>
+<li><a rel="nofollow" class="external text" href="https://docs.python.org/3/tutorial/index.html">Official Python tutorial</a></li></ul>
+<div class="mw-heading mw-heading3"><h3 id="Third-Party">Third-Party</h3></div>
+<ul><li><a rel="nofollow" class="external text" href="https://automatetheboringstuff.com/">Automate the Boring Stuff with Python</a> - Creative Commons book</li>
+<li><a rel="nofollow" class="external text" href="https://github.com/vinta/awesome-python">Awesome Python</a> - A curated list of Python resources</li>
+<li><a rel="nofollow" class="external text" href="https://python.swaroopch.com/">A Byte of Python</a> - Creative Commons book</li>
+<li><a rel="nofollow" class="external text" href="https://inventwithpython.com/cracking/">Cracking Codes With Python</a> - Free online book</li>
+<li><a rel="nofollow" class="external text" href="https://stephensugden.com/crash_into_python/">Crash into Python</a> - Free tutorial</li>
+<li><a rel="nofollow" class="external text" href="https://realpython.com/python-debugging-pdb/">Python Debugging With Pdb</a> - Guide to using <code>pdb</code>, the Python debugger</li>
+<li><a rel="nofollow" class="external text" href="https://diveintopython3.net/">Dive Into Python</a> - Creative Commons book</li>
+<li><a rel="nofollow" class="external text" href="https://www.oreilly.com/library/view/fluent-python-2nd/9781492056348/">Fluent Python</a> - Commercial book</li>
+<li><a rel="nofollow" class="external text" href="https://www.oreilly.com/library/view/introducing-python-2nd/9781492051374/">Introducing Python</a> - Commercial book</li>
+<li><a rel="nofollow" class="external text" href="https://inventwithpython.com/invent4thed/">Invent Your Own Computer Games with Python</a> - Free online book</li>
+<li><a rel="nofollow" class="external text" href="https://learnpython.org/">Learn Python</a> - Free interactive tutorial</li>
+<li><a rel="nofollow" class="external text" href="https://learnpythonthehardway.org/">Learn Python the Hard Way</a> - Commercial book</li>
+<li><a rel="nofollow" class="external text" href="https://pythonspot.com">Pythonspot Python Tutorials</a> - Free online tutorials</li>
+<li><a rel="nofollow" class="external text" href="https://greenteapress.com/wp/think-python-2e//">Think Python</a> - Creative Commons book</li></ul>
+<!-- 
+NewPP limit report
+Cached time: 20260228193036
+Cache expiry: 86400
+Reduced expiry: false
+Complications: [show‐toc]
+CPU time usage: 0.057 seconds
+Real time usage: 0.061 seconds
+Preprocessor visited node count: 877/1000000
+Revision size: 14518/2097152 bytes
+Post‐expand include size: 14735/2097152 bytes
+Template argument size: 7857/2097152 bytes
+Highest expansion depth: 7/100
+Expensive parser function count: 0/100
+Unstrip recursion depth: 0/20
+Unstrip post‐expand size: 0/5000000 bytes
+-->
+<!--
+Transclusion expansion time report (%,ms,calls,template)
+100.00%   32.398      1 -total
+ 20.68%    6.699     19 Template:App
+ 14.66%    4.751      1 Template:Related_articles_start
+  9.41%    3.048      1 Template:Related_articles_end
+  8.70%    2.819      2 Template:Man
+  8.66%    2.805     28 Template:Pkg
+  7.99%    2.590     18 Template:AUR
+  7.20%    2.332     12 Template:Ic
+  6.91%    2.238      1 Template:Aur
+  6.53%    2.116      5 Template:Related
+-->
+
+<!-- Saved in parser cache with key archwiki:pcache:5717:|%23|:idhash:canonical and timestamp 20260228193036 and revision id 864382. Rendering was triggered because: api-parse
+ -->
+</div>
+<div class="printfooter" data-nosnippet="">Retrieved from "<a dir="ltr" href="https://wiki.archlinux.org/index.php?title=Python&amp;oldid=864382">https://wiki.archlinux.org/index.php?title=Python&amp;oldid=864382</a>"</div></div>
+					<div id="catlinks" class="catlinks" data-mw="interface"><div id="mw-normal-catlinks" class="mw-normal-catlinks"><a href="/title/Special:Categories" title="Special:Categories">Category</a>: <ul><li><a href="/title/Category:Programming_languages" title="Category:Programming languages">Programming languages</a></li></ul></div></div>
+				</div>
+			</main>
+			
+		</div>
+		<div class="mw-footer-container">
+			
+<footer id="footer" class="mw-footer" >
+	<ul id="footer-info">
+	<li id="footer-info-lastmod"> This page was last edited on 7 February 2026, at 09:35.</li>
+	<li id="footer-info-copyright">Content is available under <a class="external" rel="nofollow" href="https://www.gnu.org/copyleft/fdl.html">GNU Free Documentation License 1.3 or later</a> unless otherwise noted.</li>
+</ul>
+
+	<ul id="footer-places">
+	<li id="footer-places-privacy"><a href="https://terms.archlinux.org/docs/privacy-policy/">Privacy policy</a></li>
+	<li id="footer-places-about"><a href="/title/ArchWiki:About">About ArchWiki</a></li>
+	<li id="footer-places-disclaimers"><a href="/title/ArchWiki:General_disclaimer">Disclaimers</a></li>
+	<li id="footer-places-archwiki-code-of-conduct"><a href="https://terms.archlinux.org/docs/code-of-conduct/" class="extiw" title="archlinux-service-agreements:code-of-conduct">Code of conduct</a></li>
+	<li id="footer-places-archwiki-terms-of-service"><a href="https://terms.archlinux.org/docs/terms-of-service/" class="extiw" title="archlinux-service-agreements:terms-of-service">Terms of service</a></li>
+</ul>
+
+	<ul id="footer-icons" class="noprint">
+	<li id="footer-copyrightico"><a href="https://www.gnu.org/copyleft/fdl.html" class="cdx-button cdx-button--fake-button cdx-button--size-large cdx-button--fake-button--enabled"><img src="/resources/assets/licenses/gnu-fdl.png" alt="GNU Free Documentation License 1.3 or later" width="88" height="31" loading="lazy"></a></li>
+	<li id="footer-poweredbyico"><picture><source media="(min-width: 500px)" srcset="/resources/assets/poweredby_mediawiki.svg" width="88" height="31"><img src="/resources/assets/mediawiki_compact.svg" width="25" height="25" loading="lazy"></picture></li>
+</ul>
+
+</footer>
+
+		</div>
+	</div> 
+</div> 
+<div class="vector-header-container vector-sticky-header-container no-font-mode-scale">
+	<div id="vector-sticky-header" class="vector-sticky-header">
+		<div class="vector-sticky-header-start">
+			<div class="vector-sticky-header-icon-start vector-button-flush-left vector-button-flush-right" aria-hidden="true">
+				<button class="cdx-button cdx-button--weight-quiet cdx-button--icon-only vector-sticky-header-search-toggle" tabindex="-1" data-event-name="ui.vector-sticky-search-form.icon"><span class="vector-icon mw-ui-icon-search mw-ui-icon-wikimedia-search"></span>
+
+<span>Search</span>
+			</button>
+		</div>
+			
+		<div role="search" class="vector-search-box-vue  vector-search-box-show-thumbnail vector-search-box">
+			<div class="vector-typeahead-search-container">
+				<div class="cdx-typeahead-search cdx-typeahead-search--show-thumbnail">
+					<form action="/index.php" id="vector-sticky-search-form" class="cdx-search-input cdx-search-input--has-end-button">
+						<div  class="cdx-search-input__input-wrapper"  data-search-loc="header-moved">
+							<div class="cdx-text-input cdx-text-input--has-start-icon">
+								<input
+									class="cdx-text-input__input mw-searchInput" autocomplete="off"
+									
+									type="search" name="search" placeholder="Search ArchWiki">
+								<span class="cdx-text-input__icon cdx-text-input__start-icon"></span>
+							</div>
+							<input type="hidden" name="title" value="Special:Search">
+						</div>
+						<button class="cdx-button cdx-search-input__end-button">Search</button>
+					</form>
+				</div>
+			</div>
+		</div>
+		<div class="vector-sticky-header-context-bar">
+				<nav aria-label="Contents" class="vector-toc-landmark">
+						
+					<div id="vector-sticky-header-toc" class="vector-dropdown mw-portlet mw-portlet-sticky-header-toc vector-sticky-header-toc vector-button-flush-left"  >
+						<input type="checkbox" id="vector-sticky-header-toc-checkbox" role="button" aria-haspopup="true" data-event-name="ui.dropdown-vector-sticky-header-toc" class="vector-dropdown-checkbox "  aria-label="Toggle the table of contents"  >
+						<label id="vector-sticky-header-toc-label" for="vector-sticky-header-toc-checkbox" class="vector-dropdown-label cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only " aria-hidden="true"  ><span class="vector-icon mw-ui-icon-listBullet mw-ui-icon-wikimedia-listBullet"></span>
+
+<span class="vector-dropdown-label-text">Toggle the table of contents</span>
+						</label>
+						<div class="vector-dropdown-content">
+					
+						<div id="vector-sticky-header-toc-unpinned-container" class="vector-unpinned-container">
+						</div>
+					
+						</div>
+					</div>
+			</nav>
+				<div class="vector-sticky-header-context-bar-primary" aria-hidden="true" ><span class="mw-page-title-main">Python</span></div>
+			</div>
+		</div>
+		<div class="vector-sticky-header-end" aria-hidden="true">
+			<div class="vector-sticky-header-icons">
+				<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-talk-sticky-header" tabindex="-1" data-event-name="talk-sticky-header"><span class="vector-icon mw-ui-icon-speechBubbles mw-ui-icon-wikimedia-speechBubbles"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-subject-sticky-header" tabindex="-1" data-event-name="subject-sticky-header"><span class="vector-icon mw-ui-icon-article mw-ui-icon-wikimedia-article"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-history-sticky-header" tabindex="-1" data-event-name="history-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-history mw-ui-icon-wikimedia-wikimedia-history"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only mw-watchlink" id="ca-watchstar-sticky-header" tabindex="-1" data-event-name="watch-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-star mw-ui-icon-wikimedia-wikimedia-star"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only reading-lists-bookmark" id="ca-bookmark-sticky-header" tabindex="-1" data-event-name="watch-sticky-bookmark"><span class="vector-icon mw-ui-icon-wikimedia-bookmarkOutline mw-ui-icon-wikimedia-wikimedia-bookmarkOutline"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-edit-sticky-header" tabindex="-1" data-event-name="wikitext-edit-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-wikiText mw-ui-icon-wikimedia-wikimedia-wikiText"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-ve-edit-sticky-header" tabindex="-1" data-event-name="ve-edit-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-edit mw-ui-icon-wikimedia-wikimedia-edit"></span>
+
+<span></span>
+			</a>
+			<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--icon-only" id="ca-viewsource-sticky-header" tabindex="-1" data-event-name="ve-edit-protected-sticky-header"><span class="vector-icon mw-ui-icon-wikimedia-editLock mw-ui-icon-wikimedia-wikimedia-editLock"></span>
+
+<span></span>
+			</a>
+		</div>
+			<div class="vector-sticky-header-buttons">
+				<a href="#" class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-quiet cdx-button--action-progressive" id="ca-addsection-sticky-header" tabindex="-1" data-event-name="addsection-sticky-header"><span class="vector-icon mw-ui-icon-speechBubbleAdd-progressive mw-ui-icon-wikimedia-speechBubbleAdd-progressive"></span>
+
+<span>Add topic</span>
+			</a>
+		</div>
+			<div class="vector-sticky-header-icon-end">
+				<div class="vector-user-links">
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="mw-portlet mw-portlet-dock-bottom emptyPortlet" id="p-dock-bottom">
+	<ul>
+		
+	</ul>
+</div>
+<script>(RLQ=window.RLQ||[]).push(function(){mw.config.set({"wgBackendResponseTime":123,"wgPageParseReport":{"limitreport":{"cputime":"0.057","walltime":"0.061","ppvisitednodes":{"value":877,"limit":1000000},"revisionsize":{"value":14518,"limit":2097152},"postexpandincludesize":{"value":14735,"limit":2097152},"templateargumentsize":{"value":7857,"limit":2097152},"expansiondepth":{"value":7,"limit":100},"expensivefunctioncount":{"value":0,"limit":100},"unstrip-depth":{"value":0,"limit":20},"unstrip-size":{"value":0,"limit":5000000},"timingprofile":["100.00%   32.398      1 -total"," 20.68%    6.699     19 Template:App"," 14.66%    4.751      1 Template:Related_articles_start","  9.41%    3.048      1 Template:Related_articles_end","  8.70%    2.819      2 Template:Man","  8.66%    2.805     28 Template:Pkg","  7.99%    2.590     18 Template:AUR","  7.20%    2.332     12 Template:Ic","  6.91%    2.238      1 Template:Aur","  6.53%    2.116      5 Template:Related"]},"cachereport":{"timestamp":"20260228193036","ttl":86400,"transientcontent":false}}});});</script>
+</body>
+</html>
