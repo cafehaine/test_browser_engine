@@ -21,6 +21,7 @@ from dataclasses import dataclass, field
 from enum import Enum, auto
 import html
 import re
+from typing import Callable
 
 VOID_TAG_NAMES = frozenset(
     {
@@ -106,6 +107,7 @@ class Element:
     attributes: dict[str, str | None] = field(default_factory=dict)
     children: list["Element | TextNode"] = field(default_factory=list)
     parent: "Element | None" = None
+    modified_callback: Callable[[], None] | None = None
 
     def __post_init__(self) -> None:
         for child in self.children:
