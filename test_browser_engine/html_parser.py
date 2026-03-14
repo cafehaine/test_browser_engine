@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 from enum import Enum, auto
 import html
 import re
-from typing import Callable
+from typing import Callable, Self
 
 VOID_TAG_NAMES = frozenset(
     {
@@ -89,11 +89,19 @@ class TextNode:
 
     text: str
     parent: "Element | None" = None
+    modified_callback: Callable[[Self], None] | None = None
 
     def __eq__(self, value: object, /) -> bool:
         if not isinstance(value, TextNode):
             return False
         return self.text == value.text
+
+    def on_modified(self) -> None:
+        if self.modified_callback is not None:
+            self.modified_callback(self)
+        else:
+            if self.parent is not None:
+                self.parent.on_modified()
 
     def __str__(self) -> str:
         return html.escape(self.text)
@@ -107,7 +115,7 @@ class Element:
     attributes: dict[str, str | None] = field(default_factory=dict)
     children: list["Element | TextNode"] = field(default_factory=list)
     parent: "Element | None" = None
-    modified_callback: Callable[[], None] | None = None
+    modified_callback: Callable[[Self], None] | None = None
 
     def __post_init__(self) -> None:
         for child in self.children:
@@ -121,6 +129,13 @@ class Element:
             and self.attributes == value.attributes
             and self.children == value.children
         )
+
+    def on_modified(self) -> None:
+        if self.modified_callback is not None:
+            self.modified_callback(self)
+        else:
+            if self.parent is not None:
+                self.parent.on_modified()
 
     def __str__(self) -> str:
         output = ["<", self.name]
@@ -150,8 +165,9 @@ class Element:
 class Document:
     """An HTML document."""
 
-    def __init__(self) -> None:
+    def __init__(self, on_tree_set: Callable[[Element], None] | None = None) -> None:
         self._tree: Element | None = None
+        self._on_tree_set = on_tree_set
         self._current_element: Element | None = None
         self._tokenizer_state = TokenizerState.INITIAL
         self._buffered_data: str = ""
@@ -174,6 +190,8 @@ class Document:
             if self._tree is None:
                 self._tree = element
                 self._current_element = element
+                if self._on_tree_set is not None:
+                    self._on_tree_set(element)
             else:
                 assert self._current_element is not None
                 element.parent = self._current_element
@@ -193,12 +211,17 @@ class Document:
                 self._current_element.children.append(
                     TextNode(text, parent=self._current_element)
                 )
+                self._current_element.on_modified()
+
             elif isinstance(self._current_element.children[-1], TextNode):
                 self._current_element.children[-1].text += text
+                self._current_element.children[-1].on_modified()
+
             else:
                 self._current_element.children.append(
                     TextNode(text, parent=self._current_element)
                 )
+                self._current_element.on_modified()
 
     def feed(self, data: str) -> None:
         self._buffered_data += data

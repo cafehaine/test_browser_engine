@@ -30,10 +30,12 @@ class BrowserWindow:
 
     session: ClientSession
     on_close: Callable[[Self], None] | None = None
+    on_document_changed: Callable[[Document], None] | None = None
     history: list[URL] = field(default_factory=list)
     history_index: int = 0
     navigation_task: asyncio.Task[None] | None = None
     dom: Document = field(default_factory=Document)
+    url: URL = URL("about:blank")
 
     def navigate_done(self, task: asyncio.Task[None]) -> None:
         exc = task.exception()
@@ -49,20 +51,24 @@ class BrowserWindow:
         async with self.session.get(url) as response:
             content_type = ContentType.parse(response.headers["Content-Type"])
             if content_type.media_type != "text/html":
-                # print("Non html page", repr(content_type.media_type))
                 self.dom = Document()
                 self.dom.feed(
                     "<html><head><title>Unsupported content</title></head><body><p>Unsupported content-type: "
                     + repr(html.escape(content_type.media_type))
                     + "</p></body></html>",
                 )
+                if self.on_document_changed is not None:
+                    self.on_document_changed(self.dom)
             else:
                 self.dom = Document()
+                if self.on_document_changed is not None:
+                    self.on_document_changed(self.dom)
                 async for chunk in response.content.iter_any():
                     # NOTE: Not great, a single glyph might get split between chunks…
-                    decoded = chunk.decode(content_type.encoding or "utf-8")
+                    decoded = chunk.decode(
+                        content_type.encoding or "utf-8", errors="replace"
+                    )
                     self.dom.feed(decoded)
-            # print(self.dom.tree)
 
     def cancel_navigation(self) -> None:
         if self.navigation_task is not None:
